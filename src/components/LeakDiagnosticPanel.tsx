@@ -201,7 +201,7 @@ export function LeakDiagnosticPanel() {
         <div className="mb-3 flex items-center justify-between border-b border-[#252529] pb-2.5 text-[10.5px] tracking-[0.06em] text-[#9A9AA2] uppercase">
           <span>
             {mode === "before"
-              ? "TRACE // LEAKING FUNNEL AUDIT"
+              ? "TRACE // FUNNEL BOTTLENECKS"
               : "PIPELINE // AUTOMATED CAPTURE STREAM"}
           </span>
           {mode === "after" ? (

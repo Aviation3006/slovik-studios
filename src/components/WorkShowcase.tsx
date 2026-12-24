@@ -2,31 +2,172 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRightIcon as ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
-import { WORK_PROJECTS, type WorkId } from "../data/studio";
-import { LogicGuardStage } from "./stages/LogicGuardStage";
-import { AtelierKronoStage } from "./stages/AtelierKronoStage";
-import { SwasthyaSyncStage } from "./stages/SwasthyaSyncStage";
-import { AutomationEngineStage } from "./stages/AutomationEngineStage";
+import { WORK_PROJECTS, type WorkId, type WorkProject } from "../data/studio";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function renderProjectStage(id: WorkId) {
-  switch (id) {
-    case "logicguard":
-      return <LogicGuardStage />;
-    case "atelier-krono":
-      return <AtelierKronoStage />;
-    case "swasthyasync":
-      return <SwasthyaSyncStage />;
-    case "automation-engine":
-      return <AutomationEngineStage />;
+interface ProjectImageFrameProps {
+  project: WorkProject;
+  missingIds: Record<string, boolean>;
+  onImageError: (id: WorkId) => void;
+}
+
+function ProjectMediaContent({
+  project,
+  missing,
+  onError,
+}: {
+  project: WorkProject;
+  missing: boolean;
+  onError: () => void;
+}) {
+  if (missing) {
+    return (
+      <div className="flex h-full w-full flex-col justify-between bg-[#0E0E10] p-6 text-[#F4F2EC] sm:p-8">
+        <span className="font-mono text-[11px] tracking-[0.06em] text-[#8E8E96] uppercase">
+          {project.discipline}
+        </span>
+        <div>
+          <p className="text-2xl font-bold tracking-[-0.03em] sm:text-3xl">
+            {project.name}
+          </p>
+          <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-[#A2A2AA]">
+            {project.summary}
+          </p>
+        </div>
+      </div>
+    );
   }
+
+  return (
+    <img
+      src={project.imageSrc}
+      alt={project.imageAlt}
+      decoding="async"
+      onError={onError}
+      className="h-full w-full object-cover object-top"
+    />
+  );
+}
+
+function DesktopShowcaseStage({
+  activeId,
+  missingIds,
+  onImageError,
+}: {
+  activeId: WorkId;
+  missingIds: Record<string, boolean>;
+  onImageError: (id: WorkId) => void;
+}) {
+  const activeProject =
+    WORK_PROJECTS.find((p) => p.id === activeId) ?? WORK_PROJECTS[0];
+
+  const stackedImages = (
+    <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#DDD9CE] bg-[#ECE9E1]">
+      {WORK_PROJECTS.map((project) => {
+        const isActive = project.id === activeId;
+        return (
+          <div
+            key={project.id}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+              isActive
+                ? "z-10 scale-100 opacity-100"
+                : "pointer-events-none z-0 scale-[1.018] opacity-0"
+            }`}
+          >
+            <ProjectMediaContent
+              project={project}
+              missing={Boolean(missingIds[project.id])}
+              onError={() => onImageError(project.id)}
+            />
+          </div>
+        );
+      })}
+
+      {activeProject.href && (
+        <span className="pointer-events-none absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 border border-[#DDD9CE]/30 bg-[#0E0E10]/90 px-3 py-1.5 font-mono text-[11px] font-medium text-[#F4F2EC] transition-colors duration-150 group-hover:border-[#E64825] group-hover:bg-[#E64825] group-hover:text-[#0E0E10]">
+          <span>Visit Site</span>
+          <ArrowUpRight
+            size={13}
+            weight="bold"
+            aria-hidden="true"
+            className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </span>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="border border-[#DDD9CE] bg-[#ECE9E1] p-4 xl:p-6">
+      {activeProject.href ? (
+        <a
+          href={activeProject.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${activeProject.name} live site`}
+          className="group block"
+        >
+          {stackedImages}
+        </a>
+      ) : (
+        stackedImages
+      )}
+    </div>
+  );
+}
+
+function MobileProjectStage({
+  project,
+  missingIds,
+  onImageError,
+}: ProjectImageFrameProps) {
+  const frame = (
+    <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#DDD9CE] bg-[#ECE9E1]">
+      <ProjectMediaContent
+        project={project}
+        missing={Boolean(missingIds[project.id])}
+        onError={() => onImageError(project.id)}
+      />
+
+      {project.href && (
+        <span className="pointer-events-none absolute right-2.5 bottom-2.5 z-10 inline-flex items-center gap-1.5 border border-[#DDD9CE]/30 bg-[#0E0E10]/90 px-2.5 py-1 font-mono text-[10.5px] font-medium text-[#F4F2EC]">
+          <span>Visit Site</span>
+          <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+        </span>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="bg-[#ECE9E1] p-3">
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${project.name} live site`}
+          className="block"
+        >
+          {frame}
+        </a>
+      ) : (
+        frame
+      )}
+    </div>
+  );
 }
 
 export function WorkShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<WorkId>("logicguard");
   const [mobileOpenId, setMobileOpenId] = useState<WorkId | null>("logicguard");
+  const [missingIds, setMissingIds] = useState<Record<string, boolean>>({});
+
+  function handleImageError(id: WorkId) {
+    setMissingIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  }
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -72,7 +213,7 @@ export function WorkShowcase() {
             </em>
           </h2>
           <span className="font-mono text-[11px] tracking-[0.08em] text-[#64646C] uppercase">
-            SHIPPED SYSTEMS · INTERACTIVE PREVIEW
+            SELECTED PROJECTS
           </span>
         </div>
 
@@ -175,10 +316,14 @@ export function WorkShowcase() {
                     </div>
                   )}
 
-                  {/* Mobile Inline Live Stage */}
+                  {/* Mobile Inline Real-Image Stage */}
                   {isOpenMobile && (
                     <div className="border-t border-[#DDD9CE] lg:hidden">
-                      {renderProjectStage(project.id)}
+                      <MobileProjectStage
+                        project={project}
+                        missingIds={missingIds}
+                        onImageError={handleImageError}
+                      />
                     </div>
                   )}
                 </div>
@@ -186,12 +331,14 @@ export function WorkShowcase() {
             })}
           </div>
 
-          {/* Right Sticky Live Visual Stage (Desktop) */}
+          {/* Right Sticky Real-Image Stage (Desktop) */}
           <div className="hidden lg:col-span-7 lg:block lg:border-l lg:border-[#DDD9CE]">
-            <div className="sticky top-14 min-h-[540px] p-8 xl:p-12">
-              <div className="h-[520px] border border-[#0E0E10]">
-                {renderProjectStage(activeId)}
-              </div>
+            <div className="sticky top-14 p-8 xl:p-12">
+              <DesktopShowcaseStage
+                activeId={activeId}
+                missingIds={missingIds}
+                onImageError={handleImageError}
+              />
             </div>
           </div>
         </div>

@@ -67,7 +67,7 @@ export function HeroSection() {
         <div className="grid grid-cols-1 border-t border-[#DDD9CE] lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-8 px-5 py-8 sm:px-8 lg:col-span-5 lg:px-12 lg:py-10">
             <p className="max-w-[38ch] text-base leading-[1.6] text-[#64646C] sm:text-lg">
-              We rebuild slow, leaking landing pages and engineer custom Python and
+              We rebuild slow, underperforming landing pages and engineer custom Python and
               browser workflows shipped in days.
             </p>
 
@@ -77,7 +77,7 @@ export function HeroSection() {
                 href="#contact"
                 className="group inline-flex min-h-[46px] items-center gap-2.5 whitespace-nowrap bg-[#0E0E10] px-6 py-3.5 text-sm font-semibold text-[#F4F2EC] transition-colors duration-150 hover:bg-[#19191D] active:scale-[0.98]"
               >
-                <span>Get a Free 60-Sec Teardown</span>
+                <span>Contact Us</span>
                 <ArrowUpRight
                   size={15}
                   weight="bold"

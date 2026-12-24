@@ -47,20 +47,16 @@ export function FooterTakeover() {
       <div className="mx-auto max-w-[1440px]">
         {/* Editorial Prompt & Interactive Links */}
         <div className="px-5 pt-16 pb-14 sm:px-8 sm:pt-24 sm:pb-20 lg:px-12 lg:pt-28">
-          <h2 className="max-w-[15ch] text-[clamp(2.35rem,5.8vw,5.1rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#F4F2EC]">
-            Send us a{" "}
+          <h2 className="max-w-[16ch] text-[clamp(2.35rem,5.8vw,5.1rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#F4F2EC]">
+            Ready to{" "}
             <em className="pr-[0.06em] font-serif font-normal italic tracking-[-0.02em]">
-              broken
+              build
             </em>{" "}
-            URL or a{" "}
-            <em className="pr-[0.06em] font-serif font-normal italic tracking-[-0.02em]">
-              manual
-            </em>{" "}
-            workflow.
+            or fix your workflow?
           </h2>
 
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#A2A2AA] sm:text-lg">
-            We’ll send back a free 60-second teardown showing exactly what to fix.
+            Reach out with what you're building or trying to automate. We’ll get back to you within 24 hours.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -71,7 +67,7 @@ export function FooterTakeover() {
               rel="noopener noreferrer"
               className="group inline-flex min-h-[48px] items-center gap-2.5 whitespace-nowrap bg-[#E64825] px-7 py-3.5 text-sm font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#ef5937] active:scale-[0.98]"
             >
-              <span>Book a 15-Min Call</span>
+              <span>Book a Call</span>
               <ArrowUpRight
                 size={16}
                 weight="bold"

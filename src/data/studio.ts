@@ -10,6 +10,8 @@ export interface WorkProject {
   name: string;
   discipline: string;
   summary: string;
+  imageSrc: string;
+  imageAlt: string;
   href?: string;
   displayLink: string;
   badges?: string[];
@@ -31,7 +33,9 @@ export const WORK_PROJECTS: WorkProject[] = [
     name: "LogicGuard",
     discipline: "AI Security & AST Engine",
     summary:
-      "Static + AI business-logic auditor parsing Python and TypeScript PR diffs with Tree-sitter AST and emitting SARIF findings directly in CI.",
+      "Static and AI business-logic auditor parsing Python and TypeScript PR diffs with Tree-sitter AST and emitting SARIF findings directly in CI.",
+    imageSrc: "/work/logicguard.png",
+    imageAlt: "LogicGuard pull request scanner and unified diff analysis interface",
     href: "https://logicguard.me",
     displayLink: "logicguard.me",
     badges: ["Live on PyPI", "GitHub Marketplace"],
@@ -43,6 +47,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     discipline: "Interactive 3D & Luxury Web",
     summary:
       "Luxury horology storefront engineered for crisp mobile browsing, tactile product inspection, and sub-second page transitions.",
+    imageSrc: "/work/atelier-krono.png",
+    imageAlt: "Atelier Krono K-01 chronograph storefront hero view",
     href: "https://atelier-krono.vercel.app",
     displayLink: "atelier-krono.vercel.app",
   },
@@ -53,6 +59,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     discipline: "Full-Stack Healthcare Portal",
     summary:
       "Unified clinical portal connecting patients, doctors, and administrators with shared records, medication tracking, and streamlined intake.",
+    imageSrc: "/work/swasthyasync.png",
+    imageAlt: "SwasthyaSync multi-role healthcare access and patient portal",
     href: "https://swasthyasync-dusky.vercel.app",
     displayLink: "swasthyasync-dusky.vercel.app",
   },
@@ -62,7 +70,9 @@ export const WORK_PROJECTS: WorkProject[] = [
     name: "Multi-Session Automation Engine",
     discipline: "Python & Browser Orchestration",
     summary:
-      "High-speed multi-window browser worker pool with deterministic rule filters and instant ntfy push alerts for time-critical workflows.",
+      "High-speed multi-window browser worker pool with deterministic rule filters and instant push alerts for time-critical workflows.",
+    imageSrc: "/work/automation-engine.png",
+    imageAlt: "Multi-Session Automation Engine synchronized browser workflow view",
     displayLink: "Private client deployment",
   },
 ];
