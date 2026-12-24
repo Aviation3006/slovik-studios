@@ -1,0 +1,112 @@
+export type WorkId =
+  | "logicguard"
+  | "atelier-krono"
+  | "swasthyasync"
+  | "automation-engine";
+
+export interface WorkProject {
+  id: WorkId;
+  index: string;
+  name: string;
+  discipline: string;
+  summary: string;
+  href?: string;
+  displayLink: string;
+  badges?: string[];
+}
+
+export interface CapabilitySpec {
+  roman: string;
+  title: string;
+  turnaround: string;
+  summary: string;
+  deliverables: string[];
+  stackTags: string[];
+}
+
+export const WORK_PROJECTS: WorkProject[] = [
+  {
+    id: "logicguard",
+    index: "01",
+    name: "LogicGuard",
+    discipline: "AI Security & AST Engine",
+    summary:
+      "Static + AI business-logic auditor parsing Python and TypeScript PR diffs with Tree-sitter AST and emitting SARIF findings directly in CI.",
+    href: "https://logicguard.me",
+    displayLink: "logicguard.me",
+    badges: ["Live on PyPI", "GitHub Marketplace"],
+  },
+  {
+    id: "atelier-krono",
+    index: "02",
+    name: "Atelier Krono",
+    discipline: "Interactive 3D & Luxury Web",
+    summary:
+      "Luxury horology storefront engineered for crisp mobile browsing, tactile product inspection, and sub-second page transitions.",
+    href: "https://atelier-krono.vercel.app",
+    displayLink: "atelier-krono.vercel.app",
+  },
+  {
+    id: "swasthyasync",
+    index: "03",
+    name: "SwasthyaSync",
+    discipline: "Full-Stack Healthcare Portal",
+    summary:
+      "Unified clinical portal connecting patients, doctors, and administrators with shared records, medication tracking, and streamlined intake.",
+    href: "https://swasthyasync-dusky.vercel.app",
+    displayLink: "swasthyasync-dusky.vercel.app",
+  },
+  {
+    id: "automation-engine",
+    index: "04",
+    name: "Multi-Session Automation Engine",
+    discipline: "Python & Browser Orchestration",
+    summary:
+      "High-speed multi-window browser worker pool with deterministic rule filters and instant ntfy push alerts for time-critical workflows.",
+    displayLink: "Private client deployment",
+  },
+];
+
+export const CAPABILITY_SPECS: CapabilitySpec[] = [
+  {
+    roman: "I.",
+    title: "Conversion Web Sprints",
+    turnaround: "7-Day Turnaround",
+    summary:
+      "Sub-second storefront and landing page architecture built for direct acquisition and clean code ownership.",
+    deliverables: [
+      "Mobile-first rebuilds",
+      "Sub-second static/React architecture",
+      "WhatsApp & CRM lead capture",
+      "Ad-funnel & telemetry optimization",
+      "100% source ownership",
+    ],
+    stackTags: ["React 19", "TypeScript", "Vite / Next", "Tailwind"],
+  },
+  {
+    roman: "II.",
+    title: "Custom Workflow & Python Ops",
+    turnaround: "1-2 Week Builds",
+    summary:
+      "Autonomous lead pipelines, multi-session browser workers, and bespoke internal control planes that replace manual ops.",
+    deliverables: [
+      "Automated lead pipelines",
+      "Multi-session browser bots",
+      "Data scrapers & alert engines",
+      "Internal portals & triage queues",
+      "Optional upkeep retainer",
+    ],
+    stackTags: ["Python", "Playwright", "FastAPI", "SARIF / CLI"],
+  },
+];
+
+export const ENGAGEMENT_CADENCE = [
+  "15-Min Diagnosis",
+  "Live Staging in Days",
+  "Full Code Handover",
+] as const;
+
+export const STUDIO_CONTACT = {
+  calUrl: "https://cal.com/slovikstudios",
+  email: "hello.slovikstudio@gmail.com",
+} as const;
