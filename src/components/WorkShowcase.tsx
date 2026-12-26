@@ -161,8 +161,8 @@ function MobileProjectStage({
 
 export function WorkShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeId, setActiveId] = useState<WorkId>("logicguard");
-  const [mobileOpenId, setMobileOpenId] = useState<WorkId | null>("logicguard");
+  const [activeId, setActiveId] = useState<WorkId>("kaya-fine-jewellery");
+  const [mobileOpenId, setMobileOpenId] = useState<WorkId | null>("kaya-fine-jewellery");
   const [missingIds, setMissingIds] = useState<Record<string, boolean>>({});
 
   function handleImageError(id: WorkId) {
@@ -179,7 +179,7 @@ export function WorkShowcase() {
         y: 22,
         opacity: 0,
         duration: 0.65,
-        stagger: 0.08,
+        stagger: 0.06,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {

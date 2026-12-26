@@ -1,6 +1,8 @@
 export type WorkId =
-  | "logicguard"
+  | "kaya-fine-jewellery"
+  | "arka-buildtech"
   | "atelier-krono"
+  | "logicguard"
   | "swasthyasync"
   | "automation-engine";
 
@@ -28,8 +30,46 @@ export interface CapabilitySpec {
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
-    id: "logicguard",
+    id: "kaya-fine-jewellery",
     index: "01",
+    name: "KAYA Fine Jewellery",
+    discipline: "E-Commerce · Interactive Storefront Build",
+    summary:
+      "Mobile-first luxury jewellery storefront engineered for high-conversion checkout, featuring live metal-finish image switching, ring sizing with real-time stock states, member accounts, INR/USD currency switching, and a full-page UPI & card checkout flow.",
+    imageSrc: "/work/kaya-fine-jewellery.png",
+    imageAlt: "KAYA Fine Jewellery luxury e-commerce storefront hero and collection preview",
+    href: "https://kaya-fine-jewellery.vercel.app/",
+    displayLink: "kaya-fine-jewellery.vercel.app",
+    badges: ["React", "TypeScript", "Custom Checkout", "Mobile-First UI"],
+  },
+  {
+    id: "arka-buildtech",
+    index: "02",
+    name: "Arka Buildtech",
+    discipline: "B2B / Commercial EPC · Reference Build",
+    summary:
+      "Flagship commercial construction & EPC platform combining a Three.js scroll-linked 3D architectural assembly, an interactive elevation-to-facade comparator, slide-out engineering dossiers, and a structured B2B tender & BOQ desk.",
+    imageSrc: "/work/arka-buildtech.png",
+    imageAlt: "Arka Buildtech commercial EPC architectural showcase and KPI header",
+    href: "https://arka-buildtech.vercel.app",
+    displayLink: "arka-buildtech.vercel.app",
+    badges: ["Three.js", "GSAP", "Lenis", "B2B RFQ System"],
+  },
+  {
+    id: "atelier-krono",
+    index: "03",
+    name: "Atelier Krono",
+    discipline: "Interactive 3D & Luxury Web",
+    summary:
+      "Luxury horology storefront engineered for crisp mobile browsing, tactile product inspection, and sub-second page transitions.",
+    imageSrc: "/work/atelier-krono.png",
+    imageAlt: "Atelier Krono K-01 chronograph storefront hero view",
+    href: "https://atelier-krono.vercel.app",
+    displayLink: "atelier-krono.vercel.app",
+  },
+  {
+    id: "logicguard",
+    index: "04",
     name: "LogicGuard",
     discipline: "AI Security & AST Engine",
     summary:
@@ -41,20 +81,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     badges: ["Live on PyPI", "GitHub Marketplace"],
   },
   {
-    id: "atelier-krono",
-    index: "02",
-    name: "Atelier Krono",
-    discipline: "Interactive 3D & Luxury Web",
-    summary:
-      "Luxury horology storefront engineered for crisp mobile browsing, tactile product inspection, and sub-second page transitions.",
-    imageSrc: "/work/atelier-krono.png",
-    imageAlt: "Atelier Krono K-01 chronograph storefront hero view",
-    href: "https://atelier-krono.vercel.app",
-    displayLink: "atelier-krono.vercel.app",
-  },
-  {
     id: "swasthyasync",
-    index: "03",
+    index: "05",
     name: "SwasthyaSync",
     discipline: "Full-Stack Healthcare Portal",
     summary:
@@ -66,7 +94,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "automation-engine",
-    index: "04",
+    index: "06",
     name: "Multi-Session Automation Engine",
     discipline: "Python & Browser Orchestration",
     summary:
