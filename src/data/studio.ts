@@ -146,5 +146,5 @@ export const ENGAGEMENT_CADENCE = [
 
 export const STUDIO_CONTACT = {
   calUrl: "https://cal.com/slovikstudios",
-  email: "hello.slovikstudio@gmail.com",
+  email: "hello.solvikstudio@gmail.com",
 } as const;
